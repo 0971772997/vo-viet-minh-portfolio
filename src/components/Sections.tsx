@@ -50,8 +50,9 @@ export function About() {
     <Section id="about" title="About">
       <div className="two">
         <p className="lead">
-          I&apos;m Võ Viết Minh, a Full-stack Developer. I work on both user interfaces and server-side systems,
-          and I&apos;m diving deeper into AI, Deep Learning and AI Agents.
+          I&apos;m Võ Viết Minh, a fourth-year Software Engineering student and Full-stack Developer, open to Intern /
+          Fresher roles. I build products end to end, from user interfaces to APIs, databases and deployment, and
+          I&apos;m going deeper into AI (RAG, LLMs, speech recognition) and IoT.
         </p>
         <dl className="facts">
           {about.map((a) => (

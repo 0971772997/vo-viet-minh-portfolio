@@ -2,10 +2,10 @@
 export const profile = {
   name: "Võ Viết Minh",
   title: "Full-stack Developer",
-  roles: ["Full-stack Developer", "Web Application Builder", "AI Agent Explorer"],
+  roles: ["Full-stack Developer", "Open to Intern / Fresher roles", "AI & IoT Builder"],
   headline: "Turning ideas into technology products.",
   intro:
-    "I love building useful technology products, from the user interface to the server side. I keep learning, experimenting and turning ideas into real products.",
+    "Fourth-year Software Engineering student at Dong A University, looking for an Intern / Fresher Full-Stack Developer role. I have worked in three web development roles and built 10+ personal and team projects, several of them live, from an AI customer-support SaaS with RAG to a multi-vendor e-commerce marketplace.",
   email: "vovietminh2005@gmail.com",
   github: "https://github.com/0971772997",
   linkedin: "https://www.linkedin.com/in/minh-vo-viet-7a19183ba",
@@ -13,20 +13,21 @@ export const profile = {
 };
 
 export const about = [
-  { t: "Focus", d: "Full-stack Developer, interested in both Frontend and Backend." },
-  { t: "Building", d: "Developing web applications from the UI to the API and the database." },
+  { t: "Focus", d: "Full-stack web development with TypeScript (React, Next.js, NestJS, Node.js) and PostgreSQL." },
+  { t: "Education", d: "B.Eng. in Software Engineering, Dong A University, 2023 – 2027 (expected), GPA 3.11/4.0." },
+  { t: "Building", d: "From database design and REST APIs to UI and deployment on Vercel and Render." },
   { t: "Mindset", d: "Break problems down, experiment quickly and learn from the results." },
   { t: "Interests", d: "AI, Deep Learning, IoT and AI Agent systems." },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "React Query", "Redux Toolkit"] },
-  { group: "Backend", items: ["Node.js", "NestJS", "Python", "Django", "Express.js", "ASP.NET Core", "FastAPI", "REST API", "JWT"] },
-  { group: "Database", items: ["PostgreSQL", "MySQL", "SQL Server", "Prisma", "MongoDB"] },
+  { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "TanStack Query", "Redux Toolkit", "Ant Design", "shadcn/ui"] },
+  { group: "Backend", items: ["Node.js", "NestJS", "Python", "Django", "Express.js", "ASP.NET Core", "C#", "FastAPI", "REST API", "JWT / OAuth", "Socket.IO", "BullMQ"] },
+  { group: "Database", items: ["PostgreSQL", "MySQL", "SQL Server", "MongoDB", "Firebase", "Redis", "Prisma", "Drizzle ORM", "Entity Framework Core", "pgvector"] },
   { group: "Mobile", items: ["Flutter", "React Native", "Expo"] },
-  { group: "Tools", items: ["Git", "GitHub", "Docker", "VS Code"] },
-  { group: "AI & Research", items: ["Python", "PyTorch", "Deep Learning", "NLP", "ASR", "LLM", "AI Agent"] },
-  { group: "IoT & Systems", items: ["ESP32", "Arduino", "MQTT", "C++"] },
+  { group: "Tools", items: ["Git", "GitHub", "Docker", "Vercel", "Render", "Postman", "n8n", "Figma", "VS Code"] },
+  { group: "AI & Research", items: ["Python", "PyTorch", "Deep Learning", "NLP", "ASR", "LoRA fine-tuning", "RAG", "LLM APIs", "AI Agent"] },
+  { group: "IoT & Systems", items: ["ESP32", "Arduino", "MQTT", "C++", "Unreal Engine 5"] },
 ];
 
 export type CustomLink = {
@@ -302,10 +303,10 @@ export const timeline: ExperienceItem[] = [
     points: ["Processed complex 3D datasets (such as Mobis_BEV_OD) for AI model training with 95% accuracy.", "Optimized the data processing workflow, increasing team productivity by 25%."],
     images: [], links: [] },
   { period: "05/2026 – 08/2026", place: "AZ Homes Business Development Consulting", role: "Web Development Intern",
-    points: ["Built the company website covering company introduction, training courses, recruitment and digital services.", "Developed features to manage student profiles, courses, job postings and news."],
+    points: ["Built the Maxping Media corporate website with Next.js, TypeScript and Tailwind CSS: company profile, 20+ training course pages, digital service pages and recruitment.", "Developed features to manage student records, courses, job postings and company news.", "Deployed and maintained the site, and earned the company's Green KPI recognition."],
     images: [], links: [] },
   { period: "07/2025 – 08/2025", place: "Lisod Vietnam Co., Ltd. (Hanoi)", role: "Web Developer",
-    points: ["Designed and developed an e-commerce platform in a 5-person Agile team.", "Improved navigation, increasing the average session duration by 20% within 2 months."],
+    points: ["Built an e-commerce website in a 5-member team, turning UI/UX designs into working pages and meeting every deadline of the 2-month project.", "Improved site navigation, which increased average session duration by 20%."],
     images: [], links: [] },
   { period: "05/2025 – 07/2025", place: "Nam Viet Software Company (Da Nang)", role: "Web Developer",
     points: ["Built and launched a corporate website with WordPress, improving page load speed by 30%.", "Aligned the UI with the sales strategy, contributing to a 15% increase in leads."],
@@ -314,7 +315,7 @@ export const timeline: ExperienceItem[] = [
     points: ["Led and trained a team of 5+ people across 3 data labeling projects.", "Met 100% of project milestones while maintaining 98% data accuracy."],
     images: [], links: [] },
   { period: "2023 – 2027 (expected)", place: "Dong A University", role: "Software Engineering Student",
-    points: ["Data structures and algorithms, OOP, databases, software architecture, mobile development."],
+    points: ["B.Eng. in Software Engineering, GPA 3.11/4.0.", "Coursework: data structures and algorithms, OOP, database management systems, software architecture, mobile programming.", "Top 100, TOFAS International Programming Competition (2025 – 2026).", "Volunteer, Da Nang City Red Cross: blood donation drives and support activities for a local orphanage."],
     images: [], links: [] },
 ];
 
