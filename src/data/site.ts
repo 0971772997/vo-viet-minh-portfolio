@@ -10,6 +10,7 @@ export const profile = {
   github: "https://github.com/0971772997",
   linkedin: "https://www.linkedin.com/in/minh-vo-viet-7a19183ba",
   cv: "/documents/cv.pdf",
+  cvPage: "/cv.html",
 };
 
 export const about = [

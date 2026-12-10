@@ -550,8 +550,13 @@ export function Contact() {
               </a>
             </li>
             <li>
-              <a href={profile.cv} download>
+              <a href={profile.cv} download="CV_Vo_Viet_Minh.pdf">
                 Download CV (PDF)
+              </a>
+            </li>
+            <li>
+              <a href={profile.cvPage} target="_blank" rel="noreferrer">
+                View CV online
               </a>
             </li>
           </ul>

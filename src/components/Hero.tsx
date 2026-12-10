@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Download } from "lucide-react";
+import { Github, Linkedin, Download, FileText } from "lucide-react";
 import { profile } from "@/data/site";
 
 function useTyping(words: string[]) {
@@ -35,7 +35,8 @@ export default function Hero() {
         <div className="cta">
           <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn primary" href="#projects">View projects</motion.a>
           <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href="#contact">Contact</motion.a>
-          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href={profile.cv} download><Download size={16} /> Download CV</motion.a>
+          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href={profile.cv} download="CV_Vo_Viet_Minh.pdf"><Download size={16} /> Download CV</motion.a>
+          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href={profile.cvPage} target="_blank" rel="noreferrer"><FileText size={16} /> View CV</motion.a>
         </div>
         <div className="social">
           <motion.a whileHover={{ scale: 1.2, color: "var(--cy)", rotate: 5 }} whileTap={{ scale: 0.9 }} href={profile.github} aria-label="GitHub" target="_blank" rel="noreferrer"><Github /></motion.a>
