@@ -34,10 +34,10 @@ function pickExperience(b: Record<string, unknown>) {
 
 async function guard() {
   if (!(await isAdmin())) {
-    return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
+    return NextResponse.json({ error: "Not logged in" }, { status: 401 });
   }
   if (!dbReady) {
-    return NextResponse.json({ error: "Chưa cấu hình Supabase (.env)" }, { status: 503 });
+    return NextResponse.json({ error: "Supabase is not configured (.env)" }, { status: 503 });
   }
   return null;
 }
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
       const existing = await check.json();
       if (Array.isArray(existing) && existing.length > 0) {
         return NextResponse.json(
-          { message: "Dữ liệu kinh nghiệm đã có sẵn trong cơ sở dữ liệu.", skipped: true },
+          { message: "Experience data already exists in the database.", skipped: true },
           { status: 200 }
         );
       }
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
   const expData = pickExperience(b);
   if (!expData.place || !expData.role) {
     return NextResponse.json(
-      { error: "Nơi làm việc / trường học và vai trò không được để trống" },
+      { error: "Workplace / school and role are required" },
       { status: 400 }
     );
   }
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
 
   if (!r.ok) {
     const errText = await r.text().catch(() => "");
-    return NextResponse.json({ error: `Lưu thất bại: ${errText}` }, { status: 500 });
+    return NextResponse.json({ error: `Save failed: ${errText}` }, { status: 500 });
   }
 
   return NextResponse.json(await r.json().catch(() => ({})), { status: 200 });
@@ -107,7 +107,7 @@ export async function PUT(req: Request) {
 
   const b = await req.json().catch(() => ({}));
 
-  // Hỗ trợ cập nhật thứ tự sort nhanh
+  // Supports quick sort-order updates
   if (isValidUuid(b.id) && typeof b.sort === "number" && Object.keys(b).length === 2) {
     const r = await sb(`/rest/v1/experiences?id=eq.${b.id}`, {
       method: "PATCH",
@@ -120,12 +120,12 @@ export async function PUT(req: Request) {
   const expData = pickExperience(b);
   if (!expData.place || !expData.role) {
     return NextResponse.json(
-      { error: "Nơi làm việc / trường học và vai trò không được để trống" },
+      { error: "Workplace / school and role are required" },
       { status: 400 }
     );
   }
 
-  // Nếu có ID hợp lệ -> PATCH theo ID
+  // Valid ID -> PATCH by ID
   if (isValidUuid(b.id)) {
     const r = await sb(`/rest/v1/experiences?id=eq.${b.id}`, {
       method: "PATCH",
@@ -135,7 +135,7 @@ export async function PUT(req: Request) {
     return NextResponse.json({ ok: r.ok }, { status: r.ok ? 200 : 500 });
   }
 
-  // Nếu chưa có ID (sửa từ dữ liệu mẫu) -> chèn mới vào DB
+  // No ID yet (editing seed data) -> insert into DB
   const r = await sb("/rest/v1/experiences", {
     method: "POST",
     headers: { ...JSON_HEADERS, Prefer: "return=representation" },
@@ -144,7 +144,7 @@ export async function PUT(req: Request) {
 
   if (!r.ok) {
     const errText = await r.text().catch(() => "");
-    return NextResponse.json({ error: `Lưu thất bại: ${errText}` }, { status: 500 });
+    return NextResponse.json({ error: `Save failed: ${errText}` }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true }, { status: 200 });
@@ -156,7 +156,7 @@ export async function DELETE(req: Request) {
 
   const id = new URL(req.url).searchParams.get("id") ?? "";
   if (!isValidUuid(id)) {
-    return NextResponse.json({ error: "id không hợp lệ (yêu cầu UUID)" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid id (UUID required)" }, { status: 400 });
   }
 
   const r = await sb(`/rest/v1/experiences?id=eq.${id}`, { method: "DELETE" });

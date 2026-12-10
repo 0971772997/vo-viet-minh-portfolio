@@ -14,8 +14,8 @@ export default function LinkListEditor({
   links,
   onChange,
   maxLinks = 8,
-  label = "Liên kết bổ sung (Demo / Tài liệu)",
-  presetLabels = ["Video demo", "Figma", "Swagger API", "Bản mobile", "Slide thuyết trình", "Bài viết"],
+  label = "Additional links (Demos / Docs)",
+  presetLabels = ["Video demo", "Figma", "Swagger API", "Mobile version", "Presentation slides", "Article"],
 }: LinkListEditorProps) {
   function addRow(presetLabel = "") {
     if (links.length >= maxLinks) return;
@@ -46,16 +46,16 @@ export default function LinkListEditor({
             className="btn btn-sm"
             onClick={() => addRow()}
           >
-            <Plus size={14} /> Thêm liên kết
+            <Plus size={14} /> Add link
           </button>
         )}
       </div>
 
       {links.length === 0 ? (
         <div className="link-editor-empty">
-          <p className="muted">Chưa có liên kết bổ sung nào.</p>
+          <p className="muted">No additional links yet.</p>
           <div className="link-presets">
-            <span className="muted" style={{ fontSize: "0.85rem" }}>Gợi ý nhanh:</span>
+            <span className="muted" style={{ fontSize: "0.85rem" }}>Quick suggestions:</span>
             {presetLabels.slice(0, 4).map((p) => (
               <button
                 key={p}
@@ -78,11 +78,11 @@ export default function LinkListEditor({
                   <div className="link-input-group">
                     <input
                       type="text"
-                      placeholder="Nhãn (VD: Video demo, Figma...)"
+                      placeholder="Label (e.g. Video demo, Figma...)"
                       value={link.label}
                       onChange={(e) => updateRow(idx, "label", e.target.value)}
                       maxLength={100}
-                      aria-label={`Nhãn liên kết ${idx + 1}`}
+                      aria-label={`Link label ${idx + 1}`}
                     />
                   </div>
                   <div className="link-input-group">
@@ -92,10 +92,10 @@ export default function LinkListEditor({
                       value={link.url}
                       onChange={(e) => updateRow(idx, "url", e.target.value)}
                       className={isInvalidUrl ? "invalid-input" : ""}
-                      aria-label={`URL liên kết ${idx + 1}`}
+                      aria-label={`Link URL ${idx + 1}`}
                     />
                     {isInvalidUrl && (
-                      <span className="err-mini">URL phải bắt đầu bằng http:// hoặc https://</span>
+                      <span className="err-mini">URL must start with http:// or https://</span>
                     )}
                   </div>
                   <div className="link-actions">
@@ -105,7 +105,7 @@ export default function LinkListEditor({
                         target="_blank"
                         rel="noreferrer"
                         className="btn-icon"
-                        title="Mở thử liên kết"
+                        title="Open link"
                       >
                         <ExternalLink size={15} />
                       </a>
@@ -114,8 +114,8 @@ export default function LinkListEditor({
                       type="button"
                       className="btn-icon danger"
                       onClick={() => removeRow(idx)}
-                      title="Xóa dòng này"
-                      aria-label={`Xóa liên kết ${idx + 1}`}
+                      title="Remove this row"
+                      aria-label={`Remove link ${idx + 1}`}
                     >
                       <Trash2 size={15} />
                     </button>

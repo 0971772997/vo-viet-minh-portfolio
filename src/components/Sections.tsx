@@ -47,11 +47,11 @@ export function Marquee() {
 
 export function About() {
   return (
-    <Section id="about" title="Giới thiệu">
+    <Section id="about" title="About">
       <div className="two">
         <p className="lead">
-          Tôi là Võ Viết Minh, Full-stack Developer. Tôi làm việc với cả giao diện lẫn hệ thống phía máy chủ,
-          và đang tìm hiểu sâu hơn về AI, Deep Learning và AI Agent.
+          I&apos;m Võ Viết Minh, a Full-stack Developer. I work on both user interfaces and server-side systems,
+          and I&apos;m diving deeper into AI, Deep Learning and AI Agents.
         </p>
         <dl className="facts">
           {about.map((a) => (
@@ -68,7 +68,7 @@ export function About() {
 
 export function Skills() {
   return (
-    <Section id="skills" title="Kỹ năng">
+    <Section id="skills" title="Skills">
       <div className="grid">
         {skills.map((g) => (
           <div key={g.group} className="card">
@@ -95,7 +95,7 @@ function ProjectLinks({ p, compact = false }: { p: Project; compact?: boolean })
           <Github size={15} /> GitHub
         </a>
       ) : (
-        <span className="muted">GitHub: Chưa công khai</span>
+        <span className="muted">GitHub: Private</span>
       )}
 
       {p.demo ? (
@@ -103,17 +103,17 @@ function ProjectLinks({ p, compact = false }: { p: Project; compact?: boolean })
           <Globe size={15} /> Live Demo
         </a>
       ) : (
-        <span className="muted">Demo: Chưa công khai</span>
+        <span className="muted">Demo: Not public</span>
       )}
 
-      {/* Hiển thị gọn trên thẻ nếu có thêm liên kết */}
+      {/* Compact summary on the card when there are extra links */}
       {compact && extraLinks.length > 0 && (
         <span className="extra-links-summary" title={extraLinks.map((l) => l.label).join(", ")}>
-          <Layers size={13} /> +{extraLinks.length} demo/tài liệu
+          <Layers size={13} /> +{extraLinks.length} demos/docs
         </span>
       )}
 
-      {/* Hiển thị đầy đủ trong modal */}
+      {/* Full list inside the modal */}
       {!compact &&
         extraLinks.map((link: CustomLink, idx: number) => (
           <a
@@ -149,7 +149,7 @@ export function Projects({ list }: { list: Project[] }) {
   }, [sel, zoomImg]);
 
   return (
-    <Section id="projects" title="Dự án">
+    <Section id="projects" title="Projects">
       <div className="grid proj">
         {list.map((p) => (
           <motion.article
@@ -165,11 +165,11 @@ export function Projects({ list }: { list: Project[] }) {
                 tabIndex={0}
                 onClick={() => setSel(p)}
                 onKeyDown={(e) => e.key === "Enter" && setSel(p)}
-                aria-label={`Xem chi tiết dự án ${p.name}`}
+                aria-label={`View details of ${p.name}`}
               >
                 <Image
                   src={p.image}
-                  alt={`Ảnh bìa dự án ${p.name}`}
+                  alt={`${p.name} cover image`}
                   width={800}
                   height={450}
                   className="pimg"
@@ -191,13 +191,13 @@ export function Projects({ list }: { list: Project[] }) {
               className="btn"
               onClick={() => setSel(p)}
             >
-              Xem chi tiết
+              View details
             </motion.button>
           </motion.article>
         ))}
       </div>
 
-      {/* Modal chi tiết dự án */}
+      {/* Project detail modal */}
       <AnimatePresence>
         {sel && (
           <motion.div
@@ -220,42 +220,42 @@ export function Projects({ list }: { list: Project[] }) {
             >
               <button
                 className="close"
-                aria-label="Đóng chi tiết"
+                aria-label="Close details"
                 onClick={() => setSel(null)}
                 autoFocus
               >
                 <X />
               </button>
 
-              {/* Ảnh bìa */}
+              {/* Cover image */}
               {sel.image && (
                 <div
                   className="modal-cover-wrap"
                   onClick={() =>
                     setZoomImg({
                       src: sel.image as string,
-                      alt: `Ảnh bìa dự án ${sel.name}`,
+                      alt: `${sel.name} cover image`,
                       title: sel.name,
                     })
                   }
-                  title="Bấm để phóng to ảnh bìa"
+                  title="Click to enlarge the cover image"
                 >
                   <Image
                     src={sel.image}
-                    alt={`Ảnh dự án ${sel.name}`}
+                    alt={`${sel.name} screenshot`}
                     width={800}
                     height={450}
                     className="pimg zoomable"
                     unoptimized
                   />
-                  <span className="zoom-hint">Phóng to ảnh</span>
+                  <span className="zoom-hint">Enlarge image</span>
                 </div>
               )}
 
-              {/* Thư viện nhiều ảnh phụ */}
+              {/* Extra image gallery */}
               {sel.images && sel.images.length > 0 && (
                 <div className="project-gallery-section">
-                  <h4>Thư viện ảnh dự án ({sel.images.length})</h4>
+                  <h4>Project gallery ({sel.images.length})</h4>
                   <div className="project-gallery-grid">
                     {sel.images.map((imgUrl, i) => (
                       <button
@@ -265,15 +265,15 @@ export function Projects({ list }: { list: Project[] }) {
                         onClick={() =>
                           setZoomImg({
                             src: imgUrl,
-                            alt: `Ảnh minh họa ${i + 1} của dự án ${sel.name}`,
-                            title: `${sel.name} - Ảnh ${i + 1}`,
+                            alt: `${sel.name} illustration ${i + 1}`,
+                            title: `${sel.name} - Image ${i + 1}`,
                           })
                         }
-                        title="Bấm để xem ảnh phóng to"
+                        title="Click to view a larger image"
                       >
                         <Image
                           src={imgUrl}
-                          alt={`Ảnh demo ${i + 1} của dự án ${sel.name}`}
+                          alt={`${sel.name} demo image ${i + 1}`}
                           width={200}
                           height={120}
                           className="gallery-thumb"
@@ -288,31 +288,31 @@ export function Projects({ list }: { list: Project[] }) {
               <h3>{sel.name}</h3>
               <p>{sel.summary}</p>
 
-              <h4>Vai trò</h4>
-              <p>{sel.role || "Đang cập nhật"}</p>
+              <h4>Role</h4>
+              <p>{sel.role || "Coming soon"}</p>
 
-              <h4>Công nghệ</h4>
+              <h4>Tech stack</h4>
               <ul className="chips">
                 {sel.tech.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
 
-              <h4>Tính năng nổi bật</h4>
+              <h4>Key features</h4>
               <ul className="feat">
                 {sel.features.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
 
-              <h4>Liên kết & Bản demo</h4>
+              <h4>Links &amp; demos</h4>
               <ProjectLinks p={sel} compact={false} />
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Lightbox xem ảnh lớn */}
+      {/* Lightbox for large images */}
       <Lightbox
         src={zoomImg?.src ?? null}
         alt={zoomImg?.alt ?? ""}
@@ -328,7 +328,7 @@ export function Experience({ list }: { list?: ExperienceItem[] }) {
   const items = list && list.length > 0 ? list : defaultTimeline;
 
   return (
-    <Section id="experience" title="Kinh nghiệm và học vấn">
+    <Section id="experience" title="Experience & Education">
       <ol className="tl">
         {items.map((t, idx) => (
           <li key={t.id ?? `${t.period}-${t.place}-${idx}`}>
@@ -342,10 +342,10 @@ export function Experience({ list }: { list?: ExperienceItem[] }) {
               ))}
             </ul>
 
-            {/* Lưới ảnh demo nhỏ */}
+            {/* Small demo image grid */}
             {t.images && t.images.length > 0 && (
               <div className="tl-images-section">
-                <span className="tl-section-label">Hình ảnh minh họa / Kết quả:</span>
+                <span className="tl-section-label">Images / Results:</span>
                 <div className="tl-images-grid">
                   {t.images.map((imgUrl, imgIdx) => (
                     <button
@@ -355,15 +355,15 @@ export function Experience({ list }: { list?: ExperienceItem[] }) {
                       onClick={() =>
                         setZoomImg({
                           src: imgUrl,
-                          alt: `Ảnh minh họa cho ${t.role} tại ${t.place} - ảnh ${imgIdx + 1}`,
+                          alt: `${t.role} at ${t.place} - image ${imgIdx + 1}`,
                           title: `${t.place} (${t.period})`,
                         })
                       }
-                      title="Bấm để xem ảnh lớn"
+                      title="Click to view a larger image"
                     >
                       <Image
                         src={imgUrl}
-                        alt={`Ảnh minh họa cho ${t.role} tại ${t.place} - ảnh ${imgIdx + 1}`}
+                        alt={`${t.role} at ${t.place} - image ${imgIdx + 1}`}
                         width={180}
                         height={110}
                         loading="lazy"
@@ -376,7 +376,7 @@ export function Experience({ list }: { list?: ExperienceItem[] }) {
               </div>
             )}
 
-            {/* Link demo / tài liệu */}
+            {/* Demo / document links */}
             {t.links && t.links.length > 0 && (
               <div className="tl-links-section">
                 {t.links.map((link, lIdx) => (
@@ -396,7 +396,7 @@ export function Experience({ list }: { list?: ExperienceItem[] }) {
         ))}
       </ol>
 
-      {/* Lightbox phóng to ảnh kinh nghiệm */}
+      {/* Lightbox for experience images */}
       <Lightbox
         src={zoomImg?.src ?? null}
         alt={zoomImg?.alt ?? ""}
@@ -412,7 +412,7 @@ export function Certificates({ list }: { list?: CertificateItem[] }) {
   const items = list && list.length > 0 ? list : defaultCertificates;
 
   return (
-    <Section id="certificates" title="Chứng nhận">
+    <Section id="certificates" title="Certificates">
       <div className="certs">
         {items.map((c, idx) => {
           const desc = c.description || c.desc || "";
@@ -429,23 +429,23 @@ export function Certificates({ list }: { list?: CertificateItem[] }) {
                 onClick={() =>
                   setZoomImg({
                     src: c.image,
-                    alt: `Giấy chứng nhận ${c.title} do ${c.issuer} cấp cho Võ Viết Minh`,
+                    alt: `${c.title} certificate issued by ${c.issuer} to Võ Viết Minh`,
                     title: `${c.title} - ${c.issuer}`,
                   })
                 }
-                title="Bấm để xem giấy chứng nhận bản lớn"
-                aria-label={`Xem ảnh lớn giấy chứng nhận: ${c.title}`}
+                title="Click to view the full-size certificate"
+                aria-label={`View full-size certificate: ${c.title}`}
               >
                 <Image
                   src={c.image}
-                  alt={`Giấy chứng nhận ${c.title} do ${c.issuer} cấp cho Võ Viết Minh`}
+                  alt={`${c.title} certificate issued by ${c.issuer} to Võ Viết Minh`}
                   width={c.w || 600}
                   height={c.h || 800}
                   sizes="(max-width: 820px) 90vw, 360px"
                   className="cert-thumb"
                   unoptimized
                 />
-                <span className="cert-zoom-pill">Phóng to</span>
+                <span className="cert-zoom-pill">Enlarge</span>
               </button>
 
               <div className="cert-info">
@@ -463,7 +463,7 @@ export function Certificates({ list }: { list?: CertificateItem[] }) {
                       rel="noreferrer"
                       className="btn btn-sm btn-verify"
                     >
-                      <ExternalLink size={14} /> Xác thực trực tuyến
+                      <ExternalLink size={14} /> Verify online
                     </a>
                   </div>
                 )}
@@ -473,7 +473,7 @@ export function Certificates({ list }: { list?: CertificateItem[] }) {
         })}
       </div>
 
-      {/* Lightbox xem ảnh lớn chứng nhận */}
+      {/* Lightbox for certificate images */}
       <Lightbox
         src={zoomImg?.src ?? null}
         alt={zoomImg?.alt ?? ""}
@@ -495,10 +495,10 @@ export function Contact() {
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
     const er: Errs = {};
-    if (v("name").length < 2) er.name = "Nhập họ tên (ít nhất 2 ký tự).";
-    if (!/^\S+@\S+\.\S+$/.test(v("email"))) er.email = "Email chưa đúng định dạng.";
-    if (v("subject").length < 3) er.subject = "Nhập tiêu đề (ít nhất 3 ký tự).";
-    if (v("message").length < 10) er.message = "Nội dung cần ít nhất 10 ký tự.";
+    if (v("name").length < 2) er.name = "Please enter your name (at least 2 characters).";
+    if (!/^\S+@\S+\.\S+$/.test(v("email"))) er.email = "Please enter a valid email address.";
+    if (v("subject").length < 3) er.subject = "Please enter a subject (at least 3 characters).";
+    if (v("message").length < 10) er.message = "Your message must be at least 10 characters.";
     setErrs(er);
     if (Object.keys(er).length) {
       setMsg("");
@@ -508,7 +508,7 @@ export function Contact() {
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
       v("subject")
     )}&body=${encodeURIComponent(body)}`;
-    setMsg("Đã mở ứng dụng email của bạn. Nhấn Gửi trong đó để hoàn tất.");
+    setMsg("Your email app has been opened. Press Send there to finish.");
   }
 
   const field = (k: keyof Errs, label: string, area?: boolean) => (
@@ -528,11 +528,11 @@ export function Contact() {
   );
 
   return (
-    <Section id="contact" title="Liên hệ">
+    <Section id="contact" title="Contact">
       <div className="two">
         <div>
           <p className="lead">
-            Bạn có cơ hội hoặc muốn trao đổi về một dự án? Gửi tin nhắn hoặc liên hệ qua các kênh dưới đây.
+            Have an opportunity or want to talk about a project? Send me a message or reach out through the channels below.
           </p>
           <ul className="contact">
             <li>
@@ -550,18 +550,18 @@ export function Contact() {
             </li>
             <li>
               <a href={profile.cv} download>
-                Tải CV (PDF)
+                Download CV (PDF)
               </a>
             </li>
           </ul>
         </div>
         <form className="card" onSubmit={submit} noValidate>
-          {field("name", "Họ tên")}
+          {field("name", "Name")}
           {field("email", "Email")}
-          {field("subject", "Tiêu đề")}
-          {field("message", "Nội dung", true)}
+          {field("subject", "Subject")}
+          {field("message", "Message", true)}
           <button className="btn primary" type="submit">
-            Gửi tin nhắn
+            Send message
           </button>
           {msg && (
             <p className="ok" role="status">

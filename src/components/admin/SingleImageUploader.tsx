@@ -15,8 +15,8 @@ export default function SingleImageUploader({
   folder,
   value,
   onChange,
-  label = "Ảnh",
-  recommendedText = "Hỗ trợ PNG, JPG, WEBP, GIF tối đa 5MB",
+  label = "Image",
+  recommendedText = "PNG, JPG, WEBP, GIF up to 5MB",
 }: SingleImageUploaderProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -40,13 +40,13 @@ export default function SingleImageUploader({
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || "Tải ảnh thất bại");
+        throw new Error(data.error || "Upload failed");
       }
       if (data.url) {
         onChange(data.url);
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Có lỗi khi tải ảnh lên");
+      setError(err instanceof Error ? err.message : "An error occurred while uploading");
     } finally {
       setLoading(false);
       e.target.value = "";
@@ -61,7 +61,7 @@ export default function SingleImageUploader({
           <div className="single-img-preview">
             <Image
               src={value}
-              alt="Ảnh xem trước"
+              alt="Preview"
               width={280}
               height={160}
               className="prev"
@@ -77,15 +77,15 @@ export default function SingleImageUploader({
                   className="sr-only"
                 />
                 {loading ? <Loader2 className="spin-icon" size={14} /> : <Upload size={14} />}
-                <span>Thay ảnh</span>
+                <span>Replace image</span>
               </label>
               <button
                 type="button"
                 className="btn btn-sm btn-danger"
                 onClick={() => onChange("")}
-                title="Gỡ ảnh này"
+                title="Remove this image"
               >
-                <X size={14} /> Gỡ ảnh
+                <X size={14} /> Remove image
               </button>
             </div>
           </div>
@@ -101,12 +101,12 @@ export default function SingleImageUploader({
             {loading ? (
               <span className="upload-dropzone-inner">
                 <Loader2 className="spin-icon" size={20} />
-                <span>Đang tải lên...</span>
+                <span>Uploading...</span>
               </span>
             ) : (
               <span className="upload-dropzone-inner">
                 <Upload size={20} />
-                <span>Chọn ảnh từ máy tính</span>
+                <span>Choose an image from your computer</span>
                 <small className="muted">{recommendedText}</small>
               </span>
             )}

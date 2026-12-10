@@ -27,23 +27,23 @@ export default function Hero() {
   return (
     <section id="top" className="hero wrap">
       <motion.div initial={{ opacity: 0, y: 24, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, delay: 0.5 }}>
-        <p className="status"><span className="dot" />Sẵn sàng kết nối cơ hội nghề nghiệp</p>
+        <p className="status"><span className="dot" />Open to new career opportunities</p>
         <h1 className="name">{profile.name}</h1>
         <p className="role" aria-label={profile.title}>{typed}<span className="caret" aria-hidden="true" /></p>
         <p className="headline">{profile.headline}</p>
         <p className="lead">{profile.intro}</p>
         <div className="cta">
-          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn primary" href="#projects">Xem dự án</motion.a>
-          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href="#contact">Liên hệ</motion.a>
-          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href={profile.cv} download><Download size={16} /> Tải CV</motion.a>
+          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn primary" href="#projects">View projects</motion.a>
+          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href="#contact">Contact</motion.a>
+          <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn" href={profile.cv} download><Download size={16} /> Download CV</motion.a>
         </div>
         <div className="social">
           <motion.a whileHover={{ scale: 1.2, color: "var(--cy)", rotate: 5 }} whileTap={{ scale: 0.9 }} href={profile.github} aria-label="GitHub" target="_blank" rel="noreferrer"><Github /></motion.a>
           <motion.a whileHover={{ scale: 1.2, color: "var(--bl)", rotate: -5 }} whileTap={{ scale: 0.9 }} href={profile.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer"><Linkedin /></motion.a>
         </div>
       </motion.div>
-      {/* Thay bằng ảnh thật: đặt file vào public/images/avatar/ rồi dùng next/image */}
-      <motion.div className="avatar" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} aria-label="Ảnh đại diện (placeholder)">
+      {/* Avatar image */}
+      <motion.div className="avatar" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} aria-label="Profile photo">
         <span><img src="https://res.cloudinary.com/ep1epc9p/image/upload/v1794228635/1793668109377_200928654601672101_9066649289913118911_29ea5d210185a8afac51b63033453ad5.jpg" alt="Avatar" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /></span>
         <motion.b whileHover={{ scale: 1.15 }} className="chip c1">React</motion.b>
         <motion.b whileHover={{ scale: 1.15 }} className="chip c2">Node.js</motion.b>

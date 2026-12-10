@@ -34,7 +34,7 @@ export default function Lightbox({ src, alt, title, onClose }: LightboxProps) {
           onClick={onClose}
           role="dialog"
           aria-modal="true"
-          aria-label={title || "Xem ảnh phóng to"}
+          aria-label={title || "Enlarged image"}
         >
           <motion.div
             className="lightbox-content"
@@ -52,7 +52,7 @@ export default function Lightbox({ src, alt, title, onClose }: LightboxProps) {
                   target="_blank"
                   rel="noreferrer"
                   className="btn-icon"
-                  title="Mở ảnh gốc trong tab mới"
+                  title="Open the original image in a new tab"
                 >
                   <ExternalLink size={16} />
                 </a>
@@ -60,7 +60,7 @@ export default function Lightbox({ src, alt, title, onClose }: LightboxProps) {
                   type="button"
                   className="close-btn"
                   onClick={onClose}
-                  aria-label="Đóng"
+                  aria-label="Close"
                   autoFocus
                 >
                   <X size={20} />

@@ -16,7 +16,7 @@ export default function MultiImageUploader({
   images,
   onChange,
   maxImages = 12,
-  label = "Thư viện ảnh",
+  label = "Image gallery",
 }: MultiImageUploaderProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -26,7 +26,7 @@ export default function MultiImageUploader({
     if (!files || files.length === 0) return;
 
     if (images.length + files.length > maxImages) {
-      setError(`Tối đa ${maxImages} ảnh. Bạn đã có ${images.length} ảnh.`);
+      setError(`Maximum ${maxImages} images. You already have ${images.length}.`);
       e.target.value = "";
       return;
     }
@@ -50,7 +50,7 @@ export default function MultiImageUploader({
 
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(data.error || `Tải ảnh "${file.name}" thất bại`);
+          throw new Error(data.error || `Failed to upload "${file.name}"`);
         }
         if (data.url) {
           uploadedUrls.push(data.url);
@@ -59,7 +59,7 @@ export default function MultiImageUploader({
 
       onChange([...images, ...uploadedUrls]);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Có lỗi khi tải ảnh lên");
+      setError(err instanceof Error ? err.message : "An error occurred while uploading");
     } finally {
       setLoading(false);
       e.target.value = "";
@@ -81,9 +81,9 @@ export default function MultiImageUploader({
             type="button"
             className="btn-text-danger"
             onClick={() => onChange([])}
-            title="Xóa toàn bộ ảnh bổ sung"
+            title="Remove all additional images"
           >
-            Xóa hết
+            Remove all
           </button>
         )}
       </div>
@@ -102,12 +102,12 @@ export default function MultiImageUploader({
             {loading ? (
               <span className="upload-dropzone-inner">
                 <Loader2 className="spin-icon" size={20} />
-                <span>Đang tải lên...</span>
+                <span>Uploading...</span>
               </span>
             ) : (
               <span className="upload-dropzone-inner">
                 <Upload size={20} />
-                <span>Bấm để tải ảnh lên (tối đa 5MB)</span>
+                <span>Click to upload images (max 5MB)</span>
               </span>
             )}
           </label>
@@ -125,7 +125,7 @@ export default function MultiImageUploader({
               <div key={`${url}-${idx}`} className="img-preview-item">
                 <Image
                   src={url}
-                  alt={`Ảnh demo ${idx + 1}`}
+                  alt={`Demo image ${idx + 1}`}
                   width={140}
                   height={90}
                   className="img-preview-thumb"
@@ -135,8 +135,8 @@ export default function MultiImageUploader({
                   type="button"
                   className="img-remove-btn"
                   onClick={() => removeImage(idx)}
-                  aria-label={`Xóa ảnh ${idx + 1}`}
-                  title="Xóa ảnh này"
+                  aria-label={`Remove image ${idx + 1}`}
+                  title="Remove this image"
                 >
                   <X size={14} />
                 </button>

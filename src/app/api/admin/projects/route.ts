@@ -47,10 +47,10 @@ function pickProject(b: Record<string, unknown>) {
 
 async function guard() {
   if (!(await isAdmin())) {
-    return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
+    return NextResponse.json({ error: "Not logged in" }, { status: 401 });
   }
   if (!dbReady) {
-    return NextResponse.json({ error: "Chưa cấu hình Supabase (.env)" }, { status: 503 });
+    return NextResponse.json({ error: "Supabase is not configured (.env)" }, { status: 503 });
   }
   return null;
 }
@@ -68,13 +68,13 @@ export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
 
   if (b.seed) {
-    // Kiểm tra xem đã có dữ liệu trong bảng projects chưa
+    // Check whether the projects table already has data
     const check = await sb("/rest/v1/projects?select=id&limit=1");
     if (check.ok) {
       const existing = await check.json();
       if (Array.isArray(existing) && existing.length > 0) {
         return NextResponse.json(
-          { message: "Dữ liệu dự án đã có sẵn trong cơ sở dữ liệu.", skipped: true },
+          { message: "Project data already exists in the database.", skipped: true },
           { status: 200 }
         );
       }
@@ -94,17 +94,17 @@ export async function POST(req: Request) {
     });
     if (!r.ok) {
       const err = await r.text().catch(() => "");
-      return NextResponse.json({ error: `Lỗi nhập dữ liệu mẫu: ${err}` }, { status: 500 });
+      return NextResponse.json({ error: `Failed to import seed data: ${err}` }, { status: 500 });
     }
     return NextResponse.json(await r.json().catch(() => ({})), { status: 200 });
   }
 
   const projectData = pickProject(b);
   if (!projectData.name) {
-    return NextResponse.json({ error: "Tên dự án không được để trống" }, { status: 400 });
+    return NextResponse.json({ error: "Project name is required" }, { status: 400 });
   }
 
-  // Sử dụng resolution=merge-duplicates để tự động cập nhật nếu slug đã có trong DB
+  // Use resolution=merge-duplicates to update automatically if the slug already exists
   const r = await sb("/rest/v1/projects", {
     method: "POST",
     headers: {
@@ -116,7 +116,7 @@ export async function POST(req: Request) {
 
   if (!r.ok) {
     const errText = await r.text().catch(() => "");
-    return NextResponse.json({ error: `Lưu thất bại: ${errText}` }, { status: 500 });
+    return NextResponse.json({ error: `Save failed: ${errText}` }, { status: 500 });
   }
 
   return NextResponse.json(await r.json().catch(() => ({})), { status: 200 });
@@ -128,7 +128,7 @@ export async function PUT(req: Request) {
 
   const b = await req.json().catch(() => ({}));
 
-  // Hỗ trợ cập nhật thứ tự sort nhanh
+  // Supports quick sort-order updates
   if (isValidUuid(b.id) && typeof b.sort === "number" && Object.keys(b).length === 2) {
     const r = await sb(`/rest/v1/projects?id=eq.${b.id}`, {
       method: "PATCH",
@@ -140,10 +140,10 @@ export async function PUT(req: Request) {
 
   const projectData = pickProject(b);
   if (!projectData.name) {
-    return NextResponse.json({ error: "Tên dự án không được để trống" }, { status: 400 });
+    return NextResponse.json({ error: "Project name is required" }, { status: 400 });
   }
 
-  // Nếu có ID hợp lệ -> PATCH theo ID
+  // Valid ID -> PATCH by ID
   if (isValidUuid(b.id)) {
     const r = await sb(`/rest/v1/projects?id=eq.${b.id}`, {
       method: "PATCH",
@@ -152,12 +152,12 @@ export async function PUT(req: Request) {
     });
     if (!r.ok) {
       const errText = await r.text().catch(() => "");
-      return NextResponse.json({ error: `Cập nhật thất bại: ${errText}` }, { status: 500 });
+      return NextResponse.json({ error: `Update failed: ${errText}` }, { status: 500 });
     }
     return NextResponse.json({ ok: true }, { status: 200 });
   }
 
-  // Nếu không có ID nhưng có slug (ví dụ sửa dự án mẫu ban đầu) -> Upsert theo slug
+  // No ID but has a slug (e.g. editing an original seed project) -> upsert by slug
   const r = await sb("/rest/v1/projects", {
     method: "POST",
     headers: {
@@ -169,7 +169,7 @@ export async function PUT(req: Request) {
 
   if (!r.ok) {
     const errText = await r.text().catch(() => "");
-    return NextResponse.json({ error: `Lưu thất bại: ${errText}` }, { status: 500 });
+    return NextResponse.json({ error: `Save failed: ${errText}` }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true }, { status: 200 });
@@ -181,7 +181,7 @@ export async function DELETE(req: Request) {
 
   const id = new URL(req.url).searchParams.get("id") ?? "";
   if (!isValidUuid(id)) {
-    return NextResponse.json({ error: "id không hợp lệ (yêu cầu UUID)" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid id (UUID required)" }, { status: 400 });
   }
 
   const r = await sb(`/rest/v1/projects?id=eq.${id}`, { method: "DELETE" });

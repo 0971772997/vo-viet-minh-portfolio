@@ -87,7 +87,7 @@ export default function Effects() {
       <div ref={glow} className="cursor" aria-hidden="true" />
       <AnimatePresence>
         {top && (
-          <motion.button className="totop" aria-label="Lên đầu trang" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>
+          <motion.button className="totop" aria-label="Back to top" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>
             <ArrowUp size={20} />
           </motion.button>
         )}

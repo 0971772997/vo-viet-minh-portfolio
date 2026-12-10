@@ -127,7 +127,7 @@ export default function AdminPage() {
       setProjects(await res.json());
     } else {
       const j = await res.json().catch(() => ({}));
-      showMsg(j.error ?? "Lỗi tải dự án", "err");
+      showMsg(j.error ?? "Failed to load projects", "err");
     }
   }, []);
 
@@ -142,7 +142,7 @@ export default function AdminPage() {
       setExperiences(await res.json());
     } else {
       const j = await res.json().catch(() => ({}));
-      showMsg(j.error ?? "Lỗi tải kinh nghiệm", "err");
+      showMsg(j.error ?? "Failed to load experience", "err");
     }
   }, []);
 
@@ -157,7 +157,7 @@ export default function AdminPage() {
       setCertificates(await res.json());
     } else {
       const j = await res.json().catch(() => ({}));
-      showMsg(j.error ?? "Lỗi tải chứng nhận", "err");
+      showMsg(j.error ?? "Failed to load certificates", "err");
     }
   }, []);
 
@@ -185,7 +185,7 @@ export default function AdminPage() {
       setAuthed(true);
       loadAll();
     } else {
-      showMsg("Sai mật khẩu truy cập", "err");
+      showMsg("Incorrect password", "err");
     }
   }
 
@@ -210,26 +210,26 @@ export default function AdminPage() {
     });
     const j = await res.json().catch(() => ({}));
     if (res.ok) {
-      showMsg(isEditingProject ? "Đã cập nhật dự án thành công." : "Đã thêm dự án mới.");
+      showMsg(isEditingProject ? "Project updated successfully." : "New project added.");
       setPForm(emptyProject);
       setIsEditingProject(false);
       loadProjects();
     } else {
-      const err = j.error ?? "Lưu dự án thất bại.";
+      const err = j.error ?? "Failed to save project.";
       const isRls = err.includes("policy") || err.includes("violates");
-      const hint = isRls ? " (Lỗi quyền Supabase RLS: Vui lòng chạy supabase.sql trong Supabase SQL Editor)." : "";
+      const hint = isRls ? " (Supabase RLS permission error: please run supabase.sql in the Supabase SQL Editor)." : "";
       showMsg(err + hint, "err");
     }
   }
 
   async function deleteProject(id?: string) {
-    if (!id || !confirm("Bạn có chắc chắn muốn xóa dự án này?")) return;
+    if (!id || !confirm("Are you sure you want to delete this project?")) return;
     const res = await fetch(`/api/admin/projects?id=${id}`, { method: "DELETE" });
     if (res.ok) {
-      showMsg("Đã xóa dự án.");
+      showMsg("Project deleted.");
       loadProjects();
     } else {
-      showMsg("Xóa dự án thất bại.", "err");
+      showMsg("Failed to delete project.", "err");
     }
   }
 
@@ -241,10 +241,10 @@ export default function AdminPage() {
     });
     const j = await res.json().catch(() => ({}));
     if (res.ok) {
-      showMsg(j.message ?? "Đã nhập dữ liệu dự án mẫu vào cơ sở dữ liệu.");
+      showMsg(j.message ?? "Seed projects imported into the database.");
       loadProjects();
     } else {
-      showMsg(j.error ?? "Lỗi nhập dữ liệu mẫu.", "err");
+      showMsg(j.error ?? "Failed to import seed data.", "err");
     }
   }
 
@@ -263,26 +263,26 @@ export default function AdminPage() {
     });
     const j = await res.json().catch(() => ({}));
     if (res.ok) {
-      showMsg(isEditingExp ? "Đã cập nhật kinh nghiệm thành công." : "Đã thêm kinh nghiệm mới.");
+      showMsg(isEditingExp ? "Experience updated successfully." : "New experience added.");
       setEForm(emptyExperience);
       setIsEditingExp(false);
       loadExperiences();
     } else {
-      const err = j.error ?? "Lưu kinh nghiệm thất bại.";
+      const err = j.error ?? "Failed to save experience.";
       const isRls = err.includes("policy") || err.includes("violates");
-      const hint = isRls ? " (Lỗi quyền Supabase RLS: Vui lòng chạy supabase.sql trong Supabase SQL Editor)." : "";
+      const hint = isRls ? " (Supabase RLS permission error: please run supabase.sql in the Supabase SQL Editor)." : "";
       showMsg(err + hint, "err");
     }
   }
 
   async function deleteExperience(id?: string) {
-    if (!id || !confirm("Bạn có chắc chắn muốn xóa mục kinh nghiệm này?")) return;
+    if (!id || !confirm("Are you sure you want to delete this experience entry?")) return;
     const res = await fetch(`/api/admin/experiences?id=${id}`, { method: "DELETE" });
     if (res.ok) {
-      showMsg("Đã xóa mục kinh nghiệm.");
+      showMsg("Experience entry deleted.");
       loadExperiences();
     } else {
-      showMsg("Xóa thất bại.", "err");
+      showMsg("Delete failed.", "err");
     }
   }
 
@@ -294,10 +294,10 @@ export default function AdminPage() {
     });
     const j = await res.json().catch(() => ({}));
     if (res.ok) {
-      showMsg(j.message ?? "Đã nhập dữ liệu kinh nghiệm mẫu vào cơ sở dữ liệu.");
+      showMsg(j.message ?? "Seed experience imported into the database.");
       loadExperiences();
     } else {
-      showMsg(j.error ?? "Lỗi nhập dữ liệu mẫu.", "err");
+      showMsg(j.error ?? "Failed to import seed data.", "err");
     }
   }
 
@@ -309,11 +309,11 @@ export default function AdminPage() {
     const current = experiences[index];
     const target = experiences[targetIndex];
     if (!current.id || !target.id) {
-      showMsg("Vui lòng nhập dữ liệu mẫu vào DB trước khi sắp xếp.", "err");
+      showMsg("Please import the seed data into the DB before reordering.", "err");
       return;
     }
 
-    // Hoán đổi giá trị sort
+    // Swap sort values
     const currentSort = current.sort ?? index;
     const targetSort = target.sort ?? targetIndex;
     const newCurrentSort = targetSort === currentSort ? targetIndex : targetSort;
@@ -345,26 +345,26 @@ export default function AdminPage() {
     });
     const j = await res.json().catch(() => ({}));
     if (res.ok) {
-      showMsg(isEditingCert ? "Đã cập nhật chứng nhận thành công." : "Đã thêm chứng nhận mới.");
+      showMsg(isEditingCert ? "Certificate updated successfully." : "New certificate added.");
       setCForm(emptyCertificate);
       setIsEditingCert(false);
       loadCertificates();
     } else {
-      const err = j.error ?? "Lưu chứng nhận thất bại.";
+      const err = j.error ?? "Failed to save certificate.";
       const isRls = err.includes("policy") || err.includes("violates");
-      const hint = isRls ? " (Lỗi quyền Supabase RLS: Vui lòng chạy supabase.sql trong Supabase SQL Editor)." : "";
+      const hint = isRls ? " (Supabase RLS permission error: please run supabase.sql in the Supabase SQL Editor)." : "";
       showMsg(err + hint, "err");
     }
   }
 
   async function deleteCertificate(id?: string) {
-    if (!id || !confirm("Bạn có chắc chắn muốn xóa chứng nhận này?")) return;
+    if (!id || !confirm("Are you sure you want to delete this certificate?")) return;
     const res = await fetch(`/api/admin/certificates?id=${id}`, { method: "DELETE" });
     if (res.ok) {
-      showMsg("Đã xóa chứng nhận.");
+      showMsg("Certificate deleted.");
       loadCertificates();
     } else {
-      showMsg("Xóa thất bại.", "err");
+      showMsg("Delete failed.", "err");
     }
   }
 
@@ -376,10 +376,10 @@ export default function AdminPage() {
     });
     const j = await res.json().catch(() => ({}));
     if (res.ok) {
-      showMsg(j.message ?? "Đã nhập chứng nhận mẫu vào cơ sở dữ liệu.");
+      showMsg(j.message ?? "Seed certificates imported into the database.");
       loadCertificates();
     } else {
-      showMsg(j.error ?? "Lỗi nhập chứng nhận mẫu.", "err");
+      showMsg(j.error ?? "Failed to import seed certificates.", "err");
     }
   }
 
@@ -391,7 +391,7 @@ export default function AdminPage() {
     const current = certificates[index];
     const target = certificates[targetIndex];
     if (!current.id || !target.id) {
-      showMsg("Vui lòng nhập dữ liệu mẫu vào DB trước khi sắp xếp.", "err");
+      showMsg("Please import the seed data into the DB before reordering.", "err");
       return;
     }
 
@@ -420,21 +420,21 @@ export default function AdminPage() {
     return (
       <main className="adm">
         <form onSubmit={login} className="card adm-login-card">
-          <h1>Đăng nhập quản trị</h1>
-          <p className="muted">Nhập mật khẩu quản trị hệ thống để chỉnh sửa dữ liệu danh mục.</p>
+          <h1>Admin login</h1>
+          <p className="muted">Enter the admin password to edit the portfolio data.</p>
           <label className="f">
-            Mật khẩu
+            Password
             <input
               type="password"
               value={pw}
               onChange={(e) => setPw(e.target.value)}
-              placeholder="Nhập mật khẩu admin..."
+              placeholder="Enter admin password..."
               autoFocus
               required
             />
           </label>
           <button className="btn primary" type="submit">
-            Đăng nhập
+            Log in
           </button>
           {msg && (
             <p className={msg.type === "err" ? "err" : "ok"} role="alert">
@@ -455,22 +455,22 @@ export default function AdminPage() {
       {/* Top Header */}
       <header className="admh">
         <div>
-          <h1>Bảng điều khiển Quản trị</h1>
-          <p className="muted">Quản lý Dự án, Kinh nghiệm & Học vấn, Chứng nhận</p>
+          <h1>Admin Dashboard</h1>
+          <p className="muted">Manage Projects, Experience &amp; Education, Certificates</p>
         </div>
         <div className="adm-header-actions">
           <Link className="btn" href="/" target="_blank">
-            <ExternalLink size={16} /> Xem trang chủ
+            <ExternalLink size={16} /> View homepage
           </Link>
-          <button className="btn" onClick={logout} title="Đăng xuất">
-            <LogOut size={16} /> Đăng xuất
+          <button className="btn" onClick={logout} title="Log out">
+            <LogOut size={16} /> Log out
           </button>
         </div>
       </header>
 
       {/* Quick Setup Hint */}
       <div className="adm-quick-hint">
-        <span>💡 <strong>Lưu ý quan trọng:</strong> Nếu gặp lỗi <em>403 Row-level security</em> khi tải ảnh hoặc lưu dữ liệu, hãy mở Supabase &gt; SQL Editor, dán toàn bộ file <code>supabase.sql</code> và nhấn <strong>Run</strong> để cấp quyền lưu trữ tự động.</span>
+        <span>💡 <strong>Important:</strong> If you get a <em>403 Row-level security</em> error when uploading images or saving data, open Supabase &gt; SQL Editor, paste the whole <code>supabase.sql</code> file and press <strong>Run</strong> to grant storage permissions.</span>
       </div>
 
       {/* Notification Banner */}
@@ -485,7 +485,7 @@ export default function AdminPage() {
       )}
 
       {/* Tabs Navigation */}
-      <nav className="adm-tabs" role="tablist" aria-label="Các danh mục quản trị">
+      <nav className="adm-tabs" role="tablist" aria-label="Admin sections">
         <button
           role="tab"
           aria-selected={activeTab === "projects"}
@@ -496,7 +496,7 @@ export default function AdminPage() {
           }}
         >
           <FolderKanban size={18} />
-          <span>Dự án</span>
+          <span>Projects</span>
           <span className="adm-tab-count">({projects?.length ?? 0})</span>
         </button>
 
@@ -510,7 +510,7 @@ export default function AdminPage() {
           }}
         >
           <Briefcase size={18} />
-          <span>Kinh nghiệm</span>
+          <span>Experience</span>
           <span className="adm-tab-count">({experiences?.length ?? 0})</span>
         </button>
 
@@ -524,32 +524,32 @@ export default function AdminPage() {
           }}
         >
           <Award size={18} />
-          <span>Chứng nhận</span>
+          <span>Certificates</span>
           <span className="adm-tab-count">({certificates?.length ?? 0})</span>
         </button>
       </nav>
 
-      {/* TAB 1: DỰ ÁN */}
+      {/* TAB 1: PROJECTS */}
       {activeTab === "projects" && (
         <section className="adm-tab-content">
           {projects && !hasProjectId && (
             <div className="card adm-seed-notice">
               <div>
-                <strong>Trang đang hiển thị dữ liệu tĩnh dự phòng.</strong>
+                <strong>The site is showing fallback static data.</strong>
                 <p className="muted">
-                  Bảng dự án trong cơ sở dữ liệu đang trống. Hãy nhập dữ liệu mẫu để bắt đầu chỉnh sửa trực tiếp.
+                  The projects table in the database is empty. Import the seed data to start editing directly.
                 </p>
               </div>
               <button className="btn primary" onClick={seedProjects}>
-                <Database size={16} /> Nhập dữ liệu mẫu vào DB
+                <Database size={16} /> Import seed data into DB
               </button>
             </div>
           )}
 
-          {/* Form thêm / sửa dự án */}
+          {/* Add / edit project form */}
           <form className={`card adm-form ${isEditingProject ? "editing-mode" : ""}`} onSubmit={saveProject}>
             <div className="form-header">
-              <h2>{isEditingProject ? `Chỉnh sửa dự án: "${pForm.name}"` : "Thêm dự án mới"}</h2>
+              <h2>{isEditingProject ? `Edit project: "${pForm.name}"` : "Add new project"}</h2>
               {isEditingProject && (
                 <button
                   type="button"
@@ -559,14 +559,14 @@ export default function AdminPage() {
                     setIsEditingProject(false);
                   }}
                 >
-                  Hủy sửa (Về thêm mới)
+                  Cancel edit (back to add new)
                 </button>
               )}
             </div>
 
             <div className="form-row-2">
               <label className="f">
-                Tên dự án *
+                Project name *
                 <input
                   value={pForm.name}
                   onChange={(e) => setPForm({ ...pForm, name: e.target.value })}
@@ -576,37 +576,37 @@ export default function AdminPage() {
               </label>
 
               <label className="f">
-                Slug URL (không dấu)
+                URL slug
                 <input
                   value={pForm.slug}
                   onChange={(e) => setPForm({ ...pForm, slug: e.target.value })}
-                  placeholder="tự động tạo nếu bỏ trống"
+                  placeholder="auto-generated if left empty"
                 />
               </label>
             </div>
 
             <label className="f">
-              Mô tả tóm tắt
+              Summary
               <textarea
                 rows={3}
                 value={pForm.summary}
                 onChange={(e) => setPForm({ ...pForm, summary: e.target.value })}
-                placeholder="Mô tả ngắn gọn về giải pháp, mục tiêu của dự án..."
+                placeholder="A short description of the solution and the project goals..."
               />
             </label>
 
             <div className="form-row-2">
               <label className="f">
-                Vai trò thực hiện
+                Your role
                 <input
                   value={pForm.role}
                   onChange={(e) => setPForm({ ...pForm, role: e.target.value })}
-                  placeholder="VD: Full-stack Developer, Thiết kế Backend..."
+                  placeholder="e.g. Full-stack Developer, Backend design..."
                 />
               </label>
 
               <label className="f">
-                Công nghệ chính (cách nhau bằng dấu phẩy)
+                Main technologies (comma-separated)
                 <input
                   value={pForm.tech}
                   onChange={(e) => setPForm({ ...pForm, tech: e.target.value })}
@@ -616,12 +616,12 @@ export default function AdminPage() {
             </div>
 
             <label className="f">
-              Tính năng nổi bật (mỗi dòng một tính năng)
+              Key features (one per line)
               <textarea
                 rows={4}
                 value={pForm.features}
                 onChange={(e) => setPForm({ ...pForm, features: e.target.value })}
-                placeholder="Authentication & RBAC&#10;Quản lý sản phẩm và danh mục&#10;AI Orchestration..."
+                placeholder="Authentication & RBAC&#10;Product and category management&#10;AI Orchestration..."
               />
             </label>
 
@@ -637,7 +637,7 @@ export default function AdminPage() {
               </label>
 
               <label className="f">
-                Live Demo chính (URL)
+                Main live demo (URL)
                 <input
                   type="url"
                   value={pForm.demo}
@@ -647,36 +647,36 @@ export default function AdminPage() {
               </label>
             </div>
 
-            {/* Ảnh bìa */}
+            {/* Cover image */}
             <SingleImageUploader
               folder="projects"
               value={pForm.image}
               onChange={(url) => setPForm({ ...pForm, image: url })}
-              label="Ảnh bìa dự án (Cover Image)"
-              recommendedText="Ảnh đại diện tỷ lệ 16:9, tối đa 5MB"
+              label="Project cover image"
+              recommendedText="16:9 cover image, max 5MB"
             />
 
-            {/* Thư viện nhiều ảnh */}
+            {/* Image gallery */}
             <MultiImageUploader
               folder="projects"
               images={pForm.images}
               onChange={(imgs) => setPForm({ ...pForm, images: imgs })}
-              label="Thư viện ảnh chi tiết (tối đa 12 ảnh)"
+              label="Detail gallery (max 12 images)"
               maxImages={12}
             />
 
-            {/* Các link demo bổ sung */}
+            {/* Additional demo links */}
             <LinkListEditor
               links={pForm.links}
               onChange={(links) => setPForm({ ...pForm, links })}
-              label="Các liên kết demo bổ sung (Video, Figma, Swagger, Mobile...)"
-              presetLabels={["Video demo", "Figma", "Swagger API", "Bản mobile", "Tài liệu kỹ thuật"]}
+              label="Additional demo links (Video, Figma, Swagger, Mobile...)"
+              presetLabels={["Video demo", "Figma", "Swagger API", "Mobile version", "Technical docs"]}
               maxLinks={8}
             />
 
             <div className="form-actions">
               <button className="btn primary" type="submit">
-                {isEditingProject ? "Lưu cập nhật dự án" : "Thêm dự án"}
+                {isEditingProject ? "Save project changes" : "Add project"}
               </button>
               {isEditingProject && (
                 <button
@@ -687,16 +687,16 @@ export default function AdminPage() {
                     setIsEditingProject(false);
                   }}
                 >
-                  Hủy chỉnh sửa
+                  Cancel editing
                 </button>
               )}
             </div>
           </form>
 
-          {/* Danh sách dự án */}
+          {/* Project list */}
           <div className="adm-list-section">
             <div className="adm-list-header">
-              <h3>Danh sách dự án ({projects?.length ?? 0})</h3>
+              <h3>Projects ({projects?.length ?? 0})</h3>
             </div>
             <ul className="admlist">
               {projects?.map((p) => (
@@ -705,7 +705,7 @@ export default function AdminPage() {
                     {p.image && (
                       <Image
                         src={p.image}
-                        alt={`Ảnh ${p.name}`}
+                        alt={`${p.name} image`}
                         width={90}
                         height={55}
                         className="adm-item-thumb"
@@ -715,15 +715,15 @@ export default function AdminPage() {
                     <div>
                       <strong>{p.name}</strong>
                       <p className="muted" style={{ fontSize: "0.85rem" }}>
-                        {p.role || "Chưa có vai trò"} · {p.tech.slice(0, 3).join(", ")}
+                        {p.role || "No role yet"} · {p.tech.slice(0, 3).join(", ")}
                         {p.tech.length > 3 ? "..." : ""}
                       </p>
                       <div className="adm-item-badges">
                         {p.images && p.images.length > 0 && (
-                          <span className="mini-badge">{p.images.length} ảnh demo</span>
+                          <span className="mini-badge">{p.images.length} demo images</span>
                         )}
                         {p.links && p.links.length > 0 && (
-                          <span className="mini-badge">{p.links.length} link bổ sung</span>
+                          <span className="mini-badge">{p.links.length} extra links</span>
                         )}
                         {p.demo && <span className="mini-badge-ok">Live Demo</span>}
                         {p.repo && <span className="mini-badge-ok">GitHub</span>}
@@ -752,17 +752,17 @@ export default function AdminPage() {
                         setIsEditingProject(true);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      title="Chỉnh sửa dự án"
+                      title="Edit project"
                     >
-                      <Edit2 size={14} /> Sửa
+                      <Edit2 size={14} /> Edit
                     </button>
                     {p.id && (
                       <button
                         className="btn btn-sm btn-danger"
                         onClick={() => deleteProject(p.id)}
-                        title="Xóa dự án"
+                        title="Delete project"
                       >
-                        <Trash2 size={14} /> Xóa
+                        <Trash2 size={14} /> Delete
                       </button>
                     )}
                   </div>
@@ -773,27 +773,27 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* TAB 2: KINH NGHIỆM */}
+      {/* TAB 2: EXPERIENCE */}
       {activeTab === "experiences" && (
         <section className="adm-tab-content">
           {experiences && !hasExperienceId && (
             <div className="card adm-seed-notice">
               <div>
-                <strong>Trang đang hiển thị dòng thời gian tĩnh dự phòng.</strong>
+                <strong>The site is showing the fallback static timeline.</strong>
                 <p className="muted">
-                  Bảng kinh nghiệm trong DB đang trống. Nhập dữ liệu mẫu một lần để bắt đầu chỉnh sửa, thêm ảnh và link demo.
+                  The experience table in the DB is empty. Import the seed data once to start editing and adding images and demo links.
                 </p>
               </div>
               <button className="btn primary" onClick={seedExperiences}>
-                <Database size={16} /> Nhập kinh nghiệm mẫu vào DB
+                <Database size={16} /> Import seed experience into DB
               </button>
             </div>
           )}
 
-          {/* Form thêm / sửa kinh nghiệm */}
+          {/* Add / edit experience form */}
           <form className={`card adm-form ${isEditingExp ? "editing-mode" : ""}`} onSubmit={saveExperience}>
             <div className="form-header">
-              <h2>{isEditingExp ? `Chỉnh sửa mốc: "${eForm.place}"` : "Thêm mốc kinh nghiệm mới"}</h2>
+              <h2>{isEditingExp ? `Edit entry: "${eForm.place}"` : "Add new experience entry"}</h2>
               {isEditingExp && (
                 <button
                   type="button"
@@ -803,14 +803,14 @@ export default function AdminPage() {
                     setIsEditingExp(false);
                   }}
                 >
-                  Hủy sửa (Về thêm mới)
+                  Cancel edit (back to add new)
                 </button>
               )}
             </div>
 
             <div className="form-row-3">
               <label className="f">
-                Thời gian (Period) *
+                Period *
                 <input
                   value={eForm.period}
                   onChange={(e) => setEForm({ ...eForm, period: e.target.value })}
@@ -820,57 +820,57 @@ export default function AdminPage() {
               </label>
 
               <label className="f">
-                Nơi làm việc / Trường học *
+                Workplace / School *
                 <input
                   value={eForm.place}
                   onChange={(e) => setEForm({ ...eForm, place: e.target.value })}
-                  placeholder="VD: Tinfiniq AI Studio, Đại học Đông Á..."
+                  placeholder="e.g. Tinfiniq AI Studio, Dong A University..."
                   required
                 />
               </label>
 
               <label className="f">
-                Vai trò / Chức danh *
+                Role / Title *
                 <input
                   value={eForm.role}
                   onChange={(e) => setEForm({ ...eForm, role: e.target.value })}
-                  placeholder="VD: Web Developer, Cộng tác viên AI..."
+                  placeholder="e.g. Web Developer, AI Data Contributor..."
                   required
                 />
               </label>
             </div>
 
             <label className="f">
-              Chi tiết công việc / Thành tích (mỗi dòng một mục)
+              Responsibilities / Achievements (one per line)
               <textarea
                 rows={4}
                 value={eForm.points}
                 onChange={(e) => setEForm({ ...eForm, points: e.target.value })}
-                placeholder="Xử lý bộ dữ liệu 3D phức tạp...&#10;Tối ưu quy trình xử lý dữ liệu..."
+                placeholder="Processed complex 3D datasets...&#10;Optimized the data processing workflow..."
               />
             </label>
 
-            {/* Nhiều ảnh demo */}
+            {/* Demo images */}
             <MultiImageUploader
               folder="experiences"
               images={eForm.images}
               onChange={(imgs) => setEForm({ ...eForm, images: imgs })}
-              label="Ảnh minh họa / Bằng chứng kết quả (tối đa 12 ảnh)"
+              label="Images / Proof of results (max 12 images)"
               maxImages={12}
             />
 
-            {/* Các link demo bổ sung */}
+            {/* Additional demo links */}
             <LinkListEditor
               links={eForm.links}
               onChange={(links) => setEForm({ ...eForm, links })}
-              label="Liên kết chứng minh / Demo / Website sản phẩm"
-              presetLabels={["Website công ty", "Sản phẩm thực tế", "Báo cáo / Certificate", "GitHub"]}
+              label="Proof links / Demo / Product website"
+              presetLabels={["Company website", "Live product", "Report / Certificate", "GitHub"]}
               maxLinks={8}
             />
 
             <div className="form-actions">
               <button className="btn primary" type="submit">
-                {isEditingExp ? "Lưu cập nhật kinh nghiệm" : "Thêm kinh nghiệm"}
+                {isEditingExp ? "Save experience changes" : "Add experience"}
               </button>
               {isEditingExp && (
                 <button
@@ -881,18 +881,18 @@ export default function AdminPage() {
                     setIsEditingExp(false);
                   }}
                 >
-                  Hủy chỉnh sửa
+                  Cancel editing
                 </button>
               )}
             </div>
           </form>
 
-          {/* Danh sách kinh nghiệm */}
+          {/* Experience list */}
           <div className="adm-list-section">
             <div className="adm-list-header">
-              <h3>Dòng thời gian kinh nghiệm ({experiences?.length ?? 0})</h3>
+              <h3>Experience timeline ({experiences?.length ?? 0})</h3>
               <p className="muted" style={{ fontSize: "0.85rem" }}>
-                Dùng nút mũi tên lên/xuống để thay đổi thứ tự xuất hiện trên trang chủ.
+                Use the up/down arrow buttons to change the order shown on the homepage.
               </p>
             </div>
             <ul className="admlist">
@@ -905,8 +905,8 @@ export default function AdminPage() {
                         className="btn-icon"
                         disabled={idx === 0}
                         onClick={() => moveExperience(idx, "up")}
-                        title="Di chuyển lên trên"
-                        aria-label="Di chuyển lên trên"
+                        title="Move up"
+                        aria-label="Move up"
                       >
                         <ArrowUp size={14} />
                       </button>
@@ -915,8 +915,8 @@ export default function AdminPage() {
                         className="btn-icon"
                         disabled={idx === (experiences.length - 1)}
                         onClick={() => moveExperience(idx, "down")}
-                        title="Di chuyển xuống dưới"
-                        aria-label="Di chuyển xuống dưới"
+                        title="Move down"
+                        aria-label="Move down"
                       >
                         <ArrowDown size={14} />
                       </button>
@@ -929,12 +929,12 @@ export default function AdminPage() {
 
                       <div className="adm-item-badges">
                         {exp.images && exp.images.length > 0 && (
-                          <span className="mini-badge">{exp.images.length} ảnh demo</span>
+                          <span className="mini-badge">{exp.images.length} demo images</span>
                         )}
                         {exp.links && exp.links.length > 0 && (
-                          <span className="mini-badge">{exp.links.length} liên kết</span>
+                          <span className="mini-badge">{exp.links.length} links</span>
                         )}
-                        <span className="mini-badge muted">{exp.points.length} điểm thành tích</span>
+                        <span className="mini-badge muted">{exp.points.length} achievements</span>
                       </div>
                     </div>
                   </div>
@@ -955,17 +955,17 @@ export default function AdminPage() {
                         setIsEditingExp(true);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      title="Chỉnh sửa kinh nghiệm"
+                      title="Edit experience"
                     >
-                      <Edit2 size={14} /> Sửa
+                      <Edit2 size={14} /> Edit
                     </button>
                     {exp.id && (
                       <button
                         className="btn btn-sm btn-danger"
                         onClick={() => deleteExperience(exp.id)}
-                        title="Xóa mốc kinh nghiệm"
+                        title="Delete experience entry"
                       >
-                        <Trash2 size={14} /> Xóa
+                        <Trash2 size={14} /> Delete
                       </button>
                     )}
                   </div>
@@ -976,27 +976,27 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* TAB 3: CHỨNG NHẬN */}
+      {/* TAB 3: CERTIFICATES */}
       {activeTab === "certificates" && (
         <section className="adm-tab-content">
           {certificates && !hasCertificateId && (
             <div className="card adm-seed-notice">
               <div>
-                <strong>Trang đang hiển thị chứng nhận tĩnh dự phòng.</strong>
+                <strong>The site is showing fallback static certificates.</strong>
                 <p className="muted">
-                  Bảng chứng nhận trong DB đang trống. Hãy bấm &quot;Nhập dữ liệu mẫu&quot; để đưa chứng chỉ KPI xanh của AZ Media vào cơ sở dữ liệu.
+                  The certificates table in the DB is empty. Click &quot;Import seed certificates&quot; to add the AZ Media Green KPI certificate to the database.
                 </p>
               </div>
               <button className="btn primary" onClick={seedCertificates}>
-                <Database size={16} /> Nhập chứng nhận mẫu vào DB
+                <Database size={16} /> Import seed certificates into DB
               </button>
             </div>
           )}
 
-          {/* Form thêm / sửa chứng nhận */}
+          {/* Add / edit certificate form */}
           <form className={`card adm-form ${isEditingCert ? "editing-mode" : ""}`} onSubmit={saveCertificate}>
             <div className="form-header">
-              <h2>{isEditingCert ? `Chỉnh sửa chứng nhận: "${cForm.title}"` : "Thêm chứng nhận mới"}</h2>
+              <h2>{isEditingCert ? `Edit certificate: "${cForm.title}"` : "Add new certificate"}</h2>
               {isEditingCert && (
                 <button
                   type="button"
@@ -1006,28 +1006,28 @@ export default function AdminPage() {
                     setIsEditingCert(false);
                   }}
                 >
-                  Hủy sửa (Về thêm mới)
+                  Cancel edit (back to add new)
                 </button>
               )}
             </div>
 
             <div className="form-row-2">
               <label className="f">
-                Tên chứng nhận / Vinh danh *
+                Certificate / Award title *
                 <input
                   value={cForm.title}
                   onChange={(e) => setCForm({ ...cForm, title: e.target.value })}
-                  placeholder="VD: Thành viên đạt KPI xanh"
+                  placeholder="e.g. Green KPI Achiever"
                   required
                 />
               </label>
 
               <label className="f">
-                Đơn vị cấp *
+                Issuer *
                 <input
                   value={cForm.issuer}
                   onChange={(e) => setCForm({ ...cForm, issuer: e.target.value })}
-                  placeholder="VD: AZ Media (AZ Homes), Đà Nẵng"
+                  placeholder="e.g. AZ Media (AZ Homes), Da Nang"
                   required
                 />
               </label>
@@ -1035,7 +1035,7 @@ export default function AdminPage() {
 
             <div className="form-row-2">
               <label className="f">
-                Ngày cấp (dd/mm/yyyy)
+                Issue date
                 <input
                   value={cForm.date}
                   onChange={(e) => setCForm({ ...cForm, date: e.target.value })}
@@ -1044,7 +1044,7 @@ export default function AdminPage() {
               </label>
 
               <label className="f">
-                Link xác thực trực tuyến (tùy chọn)
+                Online verification link (optional)
                 <input
                   type="url"
                   value={cForm.link}
@@ -1055,27 +1055,27 @@ export default function AdminPage() {
             </div>
 
             <label className="f">
-              Mô tả chi tiết chứng nhận
+              Certificate description
               <textarea
                 rows={3}
                 value={cForm.description}
                 onChange={(e) => setCForm({ ...cForm, description: e.target.value })}
-                placeholder="Được ghi nhận và tuyên dương vì đóng góp tích cực..."
+                placeholder="Recognized for active contributions..."
               />
             </label>
 
-            {/* Ảnh chứng nhận */}
+            {/* Certificate image */}
             <SingleImageUploader
               folder="certificates"
               value={cForm.image}
               onChange={(url) => setCForm({ ...cForm, image: url })}
-              label="Ảnh giấy chứng nhận / bằng khen *"
-              recommendedText="Chụp rõ nét bản gốc, hỗ trợ PNG, JPG, WEBP"
+              label="Certificate / award image *"
+              recommendedText="A clear photo of the original, PNG, JPG, WEBP supported"
             />
 
             <div className="form-actions">
               <button className="btn primary" type="submit">
-                {isEditingCert ? "Lưu cập nhật chứng nhận" : "Thêm chứng nhận"}
+                {isEditingCert ? "Save certificate changes" : "Add certificate"}
               </button>
               {isEditingCert && (
                 <button
@@ -1086,16 +1086,16 @@ export default function AdminPage() {
                     setIsEditingCert(false);
                   }}
                 >
-                  Hủy chỉnh sửa
+                  Cancel editing
                 </button>
               )}
             </div>
           </form>
 
-          {/* Danh sách chứng nhận */}
+          {/* Certificate list */}
           <div className="adm-list-section">
             <div className="adm-list-header">
-              <h3>Danh sách chứng nhận ({certificates?.length ?? 0})</h3>
+              <h3>Certificates ({certificates?.length ?? 0})</h3>
             </div>
             <ul className="admlist">
               {certificates?.map((cert, idx) => (
@@ -1107,8 +1107,8 @@ export default function AdminPage() {
                         className="btn-icon"
                         disabled={idx === 0}
                         onClick={() => moveCertificate(idx, "up")}
-                        title="Di chuyển lên trên"
-                        aria-label="Di chuyển lên trên"
+                        title="Move up"
+                        aria-label="Move up"
                       >
                         <ArrowUp size={14} />
                       </button>
@@ -1117,8 +1117,8 @@ export default function AdminPage() {
                         className="btn-icon"
                         disabled={idx === (certificates.length - 1)}
                         onClick={() => moveCertificate(idx, "down")}
-                        title="Di chuyển xuống dưới"
-                        aria-label="Di chuyển xuống dưới"
+                        title="Move down"
+                        aria-label="Move down"
                       >
                         <ArrowDown size={14} />
                       </button>
@@ -1127,7 +1127,7 @@ export default function AdminPage() {
                     {cert.image && (
                       <Image
                         src={cert.image}
-                        alt={`Ảnh ${cert.title}`}
+                        alt={`${cert.title} image`}
                         width={60}
                         height={75}
                         className="adm-item-cert-thumb"
@@ -1146,7 +1146,7 @@ export default function AdminPage() {
                           rel="noreferrer"
                           className="link-verified"
                         >
-                          <ExternalLink size={12} /> Link xác thực
+                          <ExternalLink size={12} /> Verification link
                         </a>
                       )}
                     </div>
@@ -1168,17 +1168,17 @@ export default function AdminPage() {
                         setIsEditingCert(true);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      title="Chỉnh sửa chứng nhận"
+                      title="Edit certificate"
                     >
-                      <Edit2 size={14} /> Sửa
+                      <Edit2 size={14} /> Edit
                     </button>
                     {cert.id && (
                       <button
                         className="btn btn-sm btn-danger"
                         onClick={() => deleteCertificate(cert.id)}
-                        title="Xóa chứng nhận"
+                        title="Delete certificate"
                       >
-                        <Trash2 size={14} /> Xóa
+                        <Trash2 size={14} /> Delete
                       </button>
                     )}
                   </div>
